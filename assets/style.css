@@ -34,7 +34,7 @@ body {
 }
 
 h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
-h2 { font-size: var(--step-2); max-width: 20ch; }
+h2 { font-size: var(--step-2); max-width: 24ch; text-wrap: balance; }
 h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -0.01em; }
 p { margin: 0 0 1em; max-width: 62ch; }
 
@@ -61,6 +61,7 @@ a:hover { color: var(--moss); }
   font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none;
 }
 .wordmark-mark { width: 1.1rem; height: 1.1rem; fill: var(--marker); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.site-header nav { margin-left: auto; }
 .site-header ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
 .site-header nav a { text-decoration: none; font-weight: 500; }
 .site-header nav a:hover { text-decoration: underline; }
@@ -104,6 +105,7 @@ a:hover { color: var(--moss); }
 }
 .btn-primary { background: var(--ink); color: var(--paper); }
 .btn-primary:hover { background: var(--moss); border-color: var(--moss); color: var(--paper); }
+.btn-small { padding: 0.5rem 1rem; font-size: var(--step--1); }
 .btn-quiet { background: rgb(246 248 246 / 0.7); }
 .btn-quiet:hover { background: var(--paper); color: var(--ink); }
 
@@ -120,8 +122,8 @@ a:hover { color: var(--moss); }
 @keyframes appear { to { opacity: 1; } }
 
 /* Sections */
-.about, .route, .sessions, .writing, .contact { padding: clamp(4rem, 9vw, 7.5rem) 0; }
-.about, .sessions { background: var(--paper); }
+.about, .route, .work, .experience, .credentials, .sessions, .contact { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+.about, .work, .credentials { background: var(--paper); }
 
 .about-grid, .sessions-grid {
   display: grid; gap: clamp(2rem, 6vw, 5rem);
@@ -141,7 +143,7 @@ a:hover { color: var(--moss); }
 /* The route: services as stops on one trail */
 .stages {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem;
   position: relative;
   padding-top: 3.5rem;
 }
@@ -170,23 +172,39 @@ a:hover { color: var(--moss); }
 .sectors li { padding: 0.85rem 0; border-bottom: 1px solid var(--contour); font-size: var(--step-1); font-weight: 600; }
 .sessions .btn { margin-top: 0.5rem; }
 
-/* Writing */
-.writing h2 { margin-bottom: 2rem; }
-.posts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.posts li { border-bottom: 1px solid var(--contour); }
-.posts a {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 2rem;
-  padding: 1.4rem 0; text-decoration: none;
+/* Selected work */
+.projects {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4rem); row-gap: 3rem;
 }
-.post-title { font-size: var(--step-1); font-weight: 700; max-width: 40ch; line-height: 1.3; }
-.posts a:hover .post-title { text-decoration: underline; }
-.post-meta { color: var(--ink-soft); white-space: nowrap; font-size: var(--step--1); }
-.more { margin-top: 1.5rem; font-weight: 600; }
+.projects li { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+.project-sector { color: var(--moss); font-weight: 600; font-size: var(--step--1); margin-bottom: 0.5rem; }
+.projects h3 { margin-bottom: 0.6rem; max-width: 26ch; }
+.projects p:last-child { color: var(--ink-soft); margin-bottom: 0; }
+
+/* Experience */
+.experience h2 { margin-bottom: 2.5rem; }
+.timeline { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.timeline li {
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem;
+  padding: 1.6rem 0; border-bottom: 1px solid var(--contour);
+}
+.when { font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; padding-top: 0.15rem; }
+.timeline h3 { margin-bottom: 0.4rem; }
+.timeline p:last-child { color: var(--ink-soft); margin-bottom: 0; }
+
+/* Credentials */
+.credentials h2 { margin-bottom: 2.5rem; }
+.cred-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); }
+.cred-grid h3 { margin-bottom: 1rem; }
+.cred-grid ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.cred-grid li { padding: 0.75rem 0; border-bottom: 1px solid var(--contour); line-height: 1.4; }
 
 /* Contact */
 .contact { background: var(--ink); color: var(--paper); }
 .contact h2 { font-size: var(--step-3); max-width: 14ch; letter-spacing: -0.035em; font-weight: 900; line-height: 1; }
-.contact-name { margin: 2rem 0 0.5rem; color: #B9CBC5; }
+.contact-intro { margin: 1.5rem 0 2rem; color: #B9CBC5; font-size: var(--step-1); max-width: 44ch; }
 .contact-lines { display: flex; flex-direction: column; gap: 0.4rem; max-width: none; }
 .contact-email { font-size: clamp(1.15rem, 0.6rem + 3.6vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .contact-phone { font-size: var(--step-1); }
@@ -196,10 +214,18 @@ a:hover { color: var(--moss); }
 .footer-row { display: flex; justify-content: space-between; gap: 1rem; }
 .site-footer p { margin: 0; }
 
+/* Medium screens */
+@media (max-width: 68rem) and (min-width: 52.01rem) {
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3.5rem; }
+  .stages::before { display: none; }
+  .cred-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Small screens */
 @media (max-width: 52rem) {
   .site-header nav { display: none; }
-  .about-grid, .sessions-grid { grid-template-columns: 1fr; }
+  .about-grid, .sessions-grid, .projects, .cred-grid { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 0.3rem; }
   .hero { min-height: 0; padding: 7rem 0 22rem; }
   .hero-map { top: auto; height: 24rem; }
   .hero-map::after { background: linear-gradient(180deg, var(--mist) 0%, rgb(232 237 234 / 0) 40%); }
@@ -208,6 +234,4 @@ a:hover { color: var(--moss); }
   .stages::before { left: 0.9rem; top: 0.9rem; bottom: 0; right: auto; border-top: 0; border-left: 3px dashed var(--ink); }
   .stages li::before { left: -3.25rem; top: 0; }
   .stages li::after { left: calc(-3.25rem + 0.28rem); top: 0.42rem; }
-
-  .posts a { flex-direction: column; gap: 0.4rem; }
 }

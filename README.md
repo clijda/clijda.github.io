@@ -1,6 +1,6 @@
-# Routeburn personal site
+# David Clijsters personal site
 
-A static, single-page site for GitHub Pages, based on the content of [routeburn.be](https://routeburn.be).
+A static, single-page site for GitHub Pages, based on routeburn.be and David's CV.
 
 ## Files
 
@@ -24,4 +24,4 @@ To use it as a project site instead (`https://<your-username>.github.io/<repo>/`
 
 ## Editing content
 
-All text lives in `index.html`. Blog posts link to routeburn.be; swap in direct post URLs if you have them.
+All text lives in `index.html`.
